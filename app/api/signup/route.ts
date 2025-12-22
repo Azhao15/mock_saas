@@ -53,6 +53,7 @@ export async function POST(request: NextRequest) {
         name: newUser.name,
         plan: newUser.plan,
       },
+      redirectTo: '/onboarding',
     });
   } catch (err) {
     return NextResponse.json(
