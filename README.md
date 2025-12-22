@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mock SaaS - Tiny SaaS Starter
+
+A minimal demo SaaS application built with Next.js, designed for testing AI issue resolution and showcasing common patterns in early-stage SaaS products.
+
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Vitest** for testing
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run tests:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+### Public Routes
+- `/` - Landing page with basic marketing content
+- `/login` - Login/signup page with toggle between modes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Protected Routes
+- `/dashboard` - Main dashboard (has beta version via feature flag)
+- `/settings` - User account settings and preferences
+- `/onboarding` - Post-signup onboarding flow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### API Routes
+- `POST /api/login` - User authentication
+- `POST /api/signup` - User registration with onboarding redirect
 
-## Deploy on Vercel
+## Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Mock User System
+Users are stored in-memory with the following structure:
+- `id`, `email`, `name`, `plan` (free/pro/enterprise)
+- Optional `preferences` object (theme, emailNotifications, language)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Demo users available:
+- `demo@example.com` - Free plan user (no preferences)
+- `pro@example.com` - Pro plan user (has preferences)
+
+### Feature Flags
+Feature flags are managed in `lib/featureFlags.ts`:
+
+- `ENABLE_BETA_DASHBOARD` - Shows enhanced dashboard UI with gradient backgrounds, additional stats, and quick actions panel
+
+Toggle flags by editing the `featureFlags` object directly.
+
+### Onboarding Flow
+New users are redirected to `/onboarding` after signup. The flow shows placeholder content about workspace setup with Continue/Skip options.
+
+## Project Structure
+
+```
+/app
+  /api
+    /login          # Authentication endpoint
+    /signup         # Registration endpoint
+  /dashboard        # Main dashboard with feature flag
+  /login            # Login/signup page
+  /onboarding       # Post-signup flow
+  /settings         # User settings
+  page.tsx          # Landing page
+
+/lib
+  mockData.ts       # In-memory user storage
+  featureFlags.ts   # Feature flag configuration
+```
+
+## Known Issues
+
+- **Settings page crashes** for users without preferences defined
+- **API error responses are inconsistent** between login and signup endpoints
+- **No test coverage** for signup endpoint or onboarding flow
+- **Onboarding state is not persisted** - refreshing the page loses context
+- **Feature flag cleanup needed** - ENABLE_BETA_DASHBOARD should be removed or made permanent
+- **No authentication state management** - users can access protected routes directly
+
+## Development Notes
+
+This is a demo application intentionally kept minimal. Many features are under-specified or have gaps to simulate realistic scenarios for issue tracking and resolution.
+
+Mock data is stored in memory and resets on server restart. No database or persistent storage is configured.
