@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { getCurrentUser } from "@/lib/mockData";
 
 export default function SettingsPage() {
+  const user = getCurrentUser();
+
   return (
     <div className="min-h-screen bg-gray-50">
       <nav className="bg-white shadow-sm">
@@ -33,7 +36,7 @@ export default function SettingsPage() {
               <input
                 type="text"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue="Demo User"
+                defaultValue={user?.name || "Guest"}
               />
             </div>
 
@@ -44,7 +47,7 @@ export default function SettingsPage() {
               <input
                 type="email"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue="demo@example.com"
+                defaultValue={user?.email || ""}
               />
             </div>
 
@@ -53,11 +56,47 @@ export default function SettingsPage() {
                 Current Plan
               </label>
               <div className="flex items-center justify-between p-4 bg-gray-50 rounded-md">
-                <span className="font-medium text-gray-900">Free Plan</span>
+                <span className="font-medium text-gray-900">{user?.plan || "Free"} Plan</span>
                 <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm">
                   Upgrade
                 </button>
               </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Theme
+              </label>
+              <select
+                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                defaultValue={user?.preferences.theme}
+              >
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Language
+              </label>
+              <input
+                type="text"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                defaultValue={user?.preferences.language}
+              />
+            </div>
+
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                id="emailNotifications"
+                className="mr-2"
+                defaultChecked={user?.preferences.emailNotifications}
+              />
+              <label htmlFor="emailNotifications" className="text-sm text-gray-700">
+                Enable email notifications
+              </label>
             </div>
 
             <div className="pt-4 border-t border-gray-200">

@@ -1,8 +1,15 @@
+export interface UserPreferences {
+  theme: 'light' | 'dark';
+  emailNotifications: boolean;
+  language: string;
+}
+
 export interface User {
   id: string;
   email: string;
   name: string;
   plan: 'free' | 'pro' | 'enterprise';
+  preferences?: UserPreferences;
 }
 
 export const mockUsers: User[] = [
@@ -17,10 +24,15 @@ export const mockUsers: User[] = [
     email: 'pro@example.com',
     name: 'Pro User',
     plan: 'pro',
+    preferences: {
+      theme: 'dark',
+      emailNotifications: true,
+      language: 'en',
+    },
   },
 ];
 
-let currentUser: User | null = null;
+let currentUser: User | null = mockUsers[0];
 
 export function getCurrentUser(): User | null {
   return currentUser;
