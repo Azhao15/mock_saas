@@ -1,0 +1,44 @@
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  plan: 'free' | 'pro' | 'enterprise';
+}
+
+export const mockUsers: User[] = [
+  {
+    id: '1',
+    email: 'demo@example.com',
+    name: 'Demo User',
+    plan: 'free',
+  },
+  {
+    id: '2',
+    email: 'pro@example.com',
+    name: 'Pro User',
+    plan: 'pro',
+  },
+];
+
+let currentUser: User | null = null;
+
+export function getCurrentUser(): User | null {
+  return currentUser;
+}
+
+export function setCurrentUser(user: User | null): void {
+  currentUser = user;
+}
+
+export function loginUser(email: string): User | null {
+  const user = mockUsers.find(u => u.email === email);
+  if (user) {
+    setCurrentUser(user);
+    return user;
+  }
+  return null;
+}
+
+export function logoutUser(): void {
+  setCurrentUser(null);
+}
