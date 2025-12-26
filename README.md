@@ -94,3 +94,5 @@ New users are redirected to `/onboarding` after signup. The flow shows placehold
 This is a demo application intentionally kept minimal. Many features are under-specified or have gaps to simulate realistic scenarios for issue tracking and resolution.
 
 Mock data is stored in memory and resets on server restart. No database or persistent storage is configured.
+
+<!-- Devin test comment -->
