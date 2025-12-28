@@ -11,7 +11,10 @@ export default function SettingsPage() {
           <div className="flex justify-between items-center">
             <h1 className="text-xl font-bold text-gray-900">Settings</h1>
             <div className="flex gap-4">
-              <Link href="/dashboard" className="text-gray-600 hover:text-gray-900">
+              <Link
+                href="/dashboard"
+                className="text-gray-600 hover:text-gray-900"
+              >
                 Dashboard
               </Link>
               <Link href="/" className="text-gray-600 hover:text-gray-900">
@@ -25,9 +28,11 @@ export default function SettingsPage() {
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="bg-white rounded-lg shadow">
           <div className="px-6 py-4 border-b border-gray-200">
-            <h2 className="text-lg font-semibold text-gray-900">Account Settings</h2>
+            <h2 className="text-lg font-semibold text-gray-900">
+              Account Settings
+            </h2>
           </div>
-          
+
           <div className="p-6 space-y-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -56,7 +61,9 @@ export default function SettingsPage() {
                 Current Plan
               </label>
               <div className="flex items-center justify-between p-4 bg-gray-50 rounded-md">
-                <span className="font-medium text-gray-900">{user?.plan || "Free"} Plan</span>
+                <span className="font-medium text-gray-900">
+                  {user?.plan || "Free"} Plan
+                </span>
                 <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm">
                   Upgrade
                 </button>
@@ -69,7 +76,7 @@ export default function SettingsPage() {
               </label>
               <select
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue={user?.preferences.theme}
+                defaultValue={user?.preferences?.theme}
               >
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
@@ -83,7 +90,7 @@ export default function SettingsPage() {
               <input
                 type="text"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue={user?.preferences.language}
+                defaultValue={user?.preferences?.language}
               />
             </div>
 
@@ -92,9 +99,12 @@ export default function SettingsPage() {
                 type="checkbox"
                 id="emailNotifications"
                 className="mr-2"
-                defaultChecked={user?.preferences.emailNotifications}
+                defaultChecked={user?.preferences?.emailNotifications}
               />
-              <label htmlFor="emailNotifications" className="text-sm text-gray-700">
+              <label
+                htmlFor="emailNotifications"
+                className="text-sm text-gray-700"
+              >
                 Enable email notifications
               </label>
             </div>
