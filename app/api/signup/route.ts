@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { mockUsers, setCurrentUser } from "@/lib/mockData";
+import { mockUsers, setCurrentUser, DEFAULT_PREFERENCES } from "@/lib/mockData";
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
       email,
       name,
       plan: 'free' as const,
+      preferences: { ...DEFAULT_PREFERENCES },
     };
 
     mockUsers.push(newUser);
