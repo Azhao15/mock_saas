@@ -4,6 +4,12 @@ export interface UserPreferences {
   language: string;
 }
 
+export const defaultPreferences: UserPreferences = {
+  theme: 'light',
+  emailNotifications: false,
+  language: 'en',
+};
+
 export interface User {
   id: string;
   email: string;
