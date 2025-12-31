@@ -47,7 +47,8 @@ describe('POST /api/login', () => {
     const data = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.error).toBe('Email is required');
+    expect(data.error.message).toBe('Email is required');
+    expect(data.error.code).toBe('BAD_REQUEST');
   });
 
   it('should return error for invalid credentials', async () => {
@@ -66,6 +67,7 @@ describe('POST /api/login', () => {
     const data = await response.json();
 
     expect(response.status).toBe(401);
-    expect(data.error).toBe('Invalid credentials');
+    expect(data.error.message).toBe('Invalid credentials');
+    expect(data.error.code).toBe('UNAUTHORIZED');
   });
 });

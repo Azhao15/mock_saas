@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { loginUser } from "@/lib/mockData";
+import { createErrorResponse, ErrorCode } from "@/lib/apiError";
 
 export async function POST(request: NextRequest) {
   try {
@@ -7,26 +8,17 @@ export async function POST(request: NextRequest) {
     const { email, password } = body;
 
     if (!email || !email.trim()) {
-      return NextResponse.json(
-        { error: "Email is required" },
-        { status: 400 }
-      );
+      return createErrorResponse("Email is required", ErrorCode.BAD_REQUEST, 400);
     }
 
     if (!password || !password.trim()) {
-      return NextResponse.json(
-        { error: "Password is required" },
-        { status: 400 }
-      );
+      return createErrorResponse("Password is required", ErrorCode.BAD_REQUEST, 400);
     }
 
     const user = loginUser(email);
 
     if (!user) {
-      return NextResponse.json(
-        { error: "Invalid credentials" },
-        { status: 401 }
-      );
+      return createErrorResponse("Invalid credentials", ErrorCode.UNAUTHORIZED, 401);
     }
 
     return NextResponse.json({
@@ -39,9 +31,6 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (err) {
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return createErrorResponse("Internal server error", ErrorCode.INTERNAL_SERVER_ERROR, 500);
   }
 }

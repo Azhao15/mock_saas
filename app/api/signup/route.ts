@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { mockUsers, setCurrentUser } from "@/lib/mockData";
+import { createErrorResponse, ErrorCode } from "@/lib/apiError";
 
 export async function POST(request: NextRequest) {
   try {
@@ -7,32 +8,20 @@ export async function POST(request: NextRequest) {
     const { email, password, name } = body;
 
     if (!email || !email.trim()) {
-      return NextResponse.json(
-        { message: "Email is required" },
-        { status: 400 }
-      );
+      return createErrorResponse("Email is required", ErrorCode.BAD_REQUEST, 400);
     }
 
     if (!password || !password.trim()) {
-      return NextResponse.json(
-        { message: "Password is required" },
-        { status: 400 }
-      );
+      return createErrorResponse("Password is required", ErrorCode.BAD_REQUEST, 400);
     }
 
     if (!name || !name.trim()) {
-      return NextResponse.json(
-        { message: "Name is required" },
-        { status: 400 }
-      );
+      return createErrorResponse("Name is required", ErrorCode.BAD_REQUEST, 400);
     }
 
     const existingUser = mockUsers.find(u => u.email === email);
     if (existingUser) {
-      return NextResponse.json(
-        { message: "User already exists" },
-        { status: 409 }
-      );
+      return createErrorResponse("User already exists", ErrorCode.CONFLICT, 409);
     }
 
     const newUser = {
@@ -56,9 +45,6 @@ export async function POST(request: NextRequest) {
       redirectTo: '/onboarding',
     });
   } catch (err) {
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    return createErrorResponse("Internal server error", ErrorCode.INTERNAL_SERVER_ERROR, 500);
   }
 }
