@@ -1,7 +1,16 @@
 import Link from "next/link";
+import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/mockData";
+import { SignOutButton } from "../dashboard/SignOutButton";
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const session = await auth();
+  
+  if (!session?.user) {
+    redirect("/login");
+  }
+
   const user = getCurrentUser();
 
   return (
@@ -10,13 +19,14 @@ export default function SettingsPage() {
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
             <h1 className="text-xl font-bold text-gray-900">Settings</h1>
-            <div className="flex gap-4">
+            <div className="flex gap-4 items-center">
               <Link href="/dashboard" className="text-gray-600 hover:text-gray-900">
                 Dashboard
               </Link>
               <Link href="/" className="text-gray-600 hover:text-gray-900">
                 Home
               </Link>
+              <SignOutButton />
             </div>
           </div>
         </div>
@@ -69,7 +79,7 @@ export default function SettingsPage() {
               </label>
               <select
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue={user?.preferences.theme}
+                defaultValue={user?.preferences?.theme || "light"}
               >
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
@@ -83,7 +93,7 @@ export default function SettingsPage() {
               <input
                 type="text"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue={user?.preferences.language}
+                defaultValue={user?.preferences?.language || "en"}
               />
             </div>
 
@@ -92,7 +102,7 @@ export default function SettingsPage() {
                 type="checkbox"
                 id="emailNotifications"
                 className="mr-2"
-                defaultChecked={user?.preferences.emailNotifications}
+                defaultChecked={user?.preferences?.emailNotifications ?? false}
               />
               <label htmlFor="emailNotifications" className="text-sm text-gray-700">
                 Enable email notifications

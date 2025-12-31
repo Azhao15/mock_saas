@@ -1,11 +1,19 @@
 import Link from "next/link";
+import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
-export default function OnboardingPage() {
+export default async function OnboardingPage() {
+  const session = await auth();
+  
+  if (!session?.user) {
+    redirect("/login");
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center">
       <div className="max-w-2xl w-full bg-white rounded-lg shadow-md p-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-4">
-          Welcome! Let's get started
+          Welcome, {session.user.name}! Let&#39;s get started
         </h1>
         <p className="text-gray-600 mb-6">
           We're setting up your workspace...

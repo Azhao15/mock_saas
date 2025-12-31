@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { hash } from "bcryptjs";
 import { mockUsers, setCurrentUser } from "@/lib/mockData";
 
 export async function POST(request: NextRequest) {
@@ -35,11 +36,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const hashedPassword = await hash(password, 10);
+
     const newUser = {
       id: String(mockUsers.length + 1),
       email,
       name,
       plan: 'free' as const,
+      hashedPassword,
     };
 
     mockUsers.push(newUser);

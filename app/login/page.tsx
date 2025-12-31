@@ -2,13 +2,16 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { signIn } from 'next-auth/react';
 
 export default function LoginPage() {
   const [isSignup, setIsSignup] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError(null);
     const formData = new FormData(e.currentTarget);
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
@@ -23,18 +26,30 @@ export default function LoginPage() {
       
       const data = await response.json();
       if (data.success && data.redirectTo) {
-        router.push(data.redirectTo);
+        const signInResult = await signIn('credentials', {
+          email,
+          password,
+          redirect: false,
+        });
+        if (signInResult?.ok) {
+          router.push(data.redirectTo);
+        } else {
+          setError('Failed to sign in after signup');
+        }
+      } else {
+        setError(data.message || 'Signup failed');
       }
     } else {
-      const response = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+      const result = await signIn('credentials', {
+        email,
+        password,
+        redirect: false,
       });
       
-      const data = await response.json();
-      if (data.success) {
+      if (result?.ok) {
         router.push('/dashboard');
+      } else {
+        setError('Invalid email or password');
       }
     }
   };
@@ -45,6 +60,11 @@ export default function LoginPage() {
         <h1 className="text-2xl font-bold text-gray-900 mb-6">
           {isSignup ? 'Sign Up' : 'Login'}
         </h1>
+        {error && (
+          <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-md text-sm">
+            {error}
+          </div>
+        )}
         <form className="space-y-4" onSubmit={handleSubmit}>
           {isSignup && (
             <div>
