@@ -69,7 +69,7 @@ export default function SettingsPage() {
               </label>
               <select
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue={user?.preferences.theme}
+                defaultValue={user?.preferences?.theme}
               >
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
@@ -83,7 +83,7 @@ export default function SettingsPage() {
               <input
                 type="text"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                defaultValue={user?.preferences.language}
+                defaultValue={user?.preferences?.language}
               />
             </div>
 
@@ -92,7 +92,7 @@ export default function SettingsPage() {
                 type="checkbox"
                 id="emailNotifications"
                 className="mr-2"
-                defaultChecked={user?.preferences.emailNotifications}
+                defaultChecked={user?.preferences?.emailNotifications}
               />
               <label htmlFor="emailNotifications" className="text-sm text-gray-700">
                 Enable email notifications
