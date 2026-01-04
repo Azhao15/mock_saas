@@ -1,6 +1,4 @@
-export const featureFlags = {
-  ENABLE_BETA_DASHBOARD: true,
-};
+export const featureFlags = {};
 
 export function isFeatureEnabled(flagName: keyof typeof featureFlags): boolean {
   return featureFlags[flagName];
