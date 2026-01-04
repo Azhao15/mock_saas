@@ -33,7 +33,7 @@ npm test
 - `/login` - Login/signup page with toggle between modes
 
 ### Protected Routes
-- `/dashboard` - Main dashboard (has beta version via feature flag)
+- `/dashboard` - Main dashboard
 - `/settings` - User account settings and preferences
 - `/onboarding` - Post-signup onboarding flow
 
@@ -53,11 +53,7 @@ Demo users available:
 - `pro@example.com` - Pro plan user (has preferences)
 
 ### Feature Flags
-Feature flags are managed in `lib/featureFlags.ts`:
-
-- `ENABLE_BETA_DASHBOARD` - Shows enhanced dashboard UI with gradient backgrounds, additional stats, and quick actions panel
-
-Toggle flags by editing the `featureFlags` object directly.
+Feature flags are managed in `lib/featureFlags.ts`. Toggle flags by editing the `featureFlags` object directly.
 
 ### Onboarding Flow
 New users are redirected to `/onboarding` after signup. The flow shows placeholder content about workspace setup with Continue/Skip options.
@@ -86,7 +82,6 @@ New users are redirected to `/onboarding` after signup. The flow shows placehold
 - **API error responses are inconsistent** between login and signup endpoints
 - **No test coverage** for signup endpoint or onboarding flow
 - **Onboarding state is not persisted** - refreshing the page loses context
-- **Feature flag cleanup needed** - ENABLE_BETA_DASHBOARD should be removed or made permanent
 - **No authentication state management** - users can access protected routes directly
 
 ## Development Notes
